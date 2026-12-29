@@ -1,47 +1,47 @@
-import { Inbox, Mail } from "lucide-react";
-import { motion } from "motion/react";
+import { Mail } from "lucide-react";
 import { LinkedinIcon } from "#/components/icons/lucide-linkedin";
-import { SectionDescription } from "#/components/SectionDescription";
-import { SectionTag } from "#/components/SectionTag";
-import { SectionTitle } from "#/components/SectionTitle";
 import { Button } from "#/components/ui/button";
 
 export function ContactSection() {
 	return (
-		<div className="flex mt-20 p-6 bg-neutral-900" id="contact">
-			<div className="flex flex-col gap-5 border-indigo-500 py-20 container mx-auto">
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.4, ease: "easeOut" }}
-					viewport={{ once: true }}
-				>
-					<SectionTag title="Contact" Icon={Inbox} />
-				</motion.div>
-				<SectionTitle>Open to New Opportunities</SectionTitle>
-				<div className="max-w-3xl">
-					<SectionDescription>
-						I'm always interested in connecting with people building great
-						products. If you have an opportunity or think we'd be a good fit,
-						let's talk!
-					</SectionDescription>
-				</div>
-				<div className="flex flex-col sm:flex-row gap-5 mt-5">
-					<Button asChild>
+		<section id="contact" className="bg-lime text-ink">
+			<div className="page-width py-20 md:py-28">
+				<h2 className="font-display text-5xl leading-[1.02] font-extrabold tracking-tight text-balance lg:text-7xl">
+					Hiring a product engineer?
+				</h2>
+				<p className="mt-6 max-w-[38rem] text-xl leading-relaxed text-pretty">
+					I'm open to remote product engineer and fullstack engineer roles
+					anywhere in the world: full-time, part-time, or contract. Tell me what
+					you're building and which problem you want solved.
+				</p>
+				<div className="mt-8 flex flex-wrap gap-3">
+					<Button
+						size="xl"
+						className="bg-ink px-6 text-white hover:bg-ink/90 md:px-8"
+						asChild
+					>
 						<a href="mailto:mnindrazaka@gmail.com">
-							<Mail />
-							mnindrazaka@gmail.com
+							<Mail aria-hidden="true" />
+							Email me
 						</a>
 					</Button>
-
-					<Button asChild>
+					<Button
+						size="xl"
+						className="bg-white px-6 text-ink hover:bg-white/80 md:px-8"
+						asChild
+					>
 						<a href="https://www.linkedin.com/in/mnindrazaka/">
-							<LinkedinIcon />
-							mnindrazaka
+							<LinkedinIcon aria-hidden="true" />
+							LinkedIn
 						</a>
 					</Button>
 				</div>
+				<p className="mt-10 max-w-[38rem] text-lg leading-relaxed text-pretty">
+					Do you run a cafe or another small business? If taking orders,
+					counting stock, or checkout takes too much of your team's time, email
+					me about that too.
+				</p>
 			</div>
-		</div>
+		</section>
 	);
 }

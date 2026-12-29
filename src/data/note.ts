@@ -1,20 +1,13 @@
+import notes from "./notes.json";
+
 export type Note = {
 	guid: string;
-	author: string;
-	content: string;
+	title: string;
 	description: string;
 	link: string;
 	pubDate: string;
-	enclosure: {
-		link: string;
-	};
-	title: string;
+	imageUrl: string;
 };
 
-export async function getNotes(): Promise<Note[]> {
-	const res = await fetch(
-		"https://api.rss2json.com/v1/api.json?rss_url=https://mnindrazaka.substack.com/feed&api_key=yo2kpldwbqueg1fnmgetuyv0czz5odjskwvxlb7g",
-	);
-	const data = await res.json();
-	return data.items;
-}
+// notes.json is refreshed by scripts/fetch-notes.mjs on every build
+export const getNotes = (): Promise<Note[]> => Promise.resolve(notes);

@@ -1,73 +1,39 @@
-import { Hand } from "lucide-react";
-import { motion } from "motion/react";
-import { SectionDescription } from "#/components/SectionDescription";
-import { SectionTitle } from "#/components/SectionTitle";
 import { Button } from "#/components/ui/button";
 
 export function HeroSection() {
 	return (
-		<div className="flex flex-col md:flex-row p-8 h-screen gap-0 md:gap-12">
-			<div className="flex-1 p-4 bg-cover bg-center rounded-lg bg-[url(/hero.avif)]"></div>
-			<div className="flex-1 flex flex-col justify-between items-center md:items-start gap-3 bg-background">
-				<div className="flex gap-8 mt-4"></div>
-				<div className="flex flex-col items-center md:items-start gap-3">
-					<motion.h2
-						className="text-3xl text-yellow-500 flex items-center gap-2"
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.4, ease: "easeOut" }}
-						viewport={{ once: true }}
+		<section className="page-width grid items-center gap-10 pt-6 pb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:gap-12 md:pt-8 md:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-20">
+			<div>
+				<h1 className="font-display text-5xl leading-[1.02] font-extrabold tracking-tight text-balance lg:text-7xl">
+					I run a board game cafe, and I build the software it runs on.
+				</h1>
+				<p className="mt-6 max-w-[34rem] text-xl leading-relaxed text-pretty">
+					I'm Aka, a product engineer. I spent six years as a frontend engineer
+					in startups. Now I work across the whole stack, starting with the
+					problem rather than the code.
+				</p>
+				<div className="mt-8 flex flex-wrap gap-3">
+					<Button size="xl" className="px-6 md:px-8" asChild>
+						<a href="#work">See the work</a>
+					</Button>
+					<Button
+						size="xl"
+						variant="secondary"
+						className="px-6 md:px-8"
+						asChild
 					>
-						Hey, I'm Aka <Hand />
-					</motion.h2>
-					<motion.div
-						className="text-center md:text-left"
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.4, ease: "easeOut" }}
-						viewport={{ once: true }}
-					>
-						<SectionTitle>Frontend Engineer</SectionTitle>
-					</motion.div>
-					<motion.div
-						className="max-w-md text-center md:text-left"
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.4, ease: "easeOut" }}
-						viewport={{ once: true }}
-					>
-						<SectionDescription>
-							I build intuitive, high-performance experiences across web and
-							mobile, and the reliable systems behind them
-						</SectionDescription>
-					</motion.div>
-					<div className="flex flex-col self-stretch md:flex-row gap-3 mt-5">
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: "easeOut" }}
-							viewport={{ once: true }}
-							className="flex justify-center"
-						>
-							<Button size="xl" className="w-full" asChild>
-								<a href="#contact">Contact me</a>
-							</Button>
-						</motion.div>
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: "easeOut" }}
-							viewport={{ once: true }}
-							className="flex justify-center"
-						>
-							<Button variant="secondary" size="xl" className="w-full">
-								<a href="#project">View my works</a>
-							</Button>
-						</motion.div>
-					</div>
+						<a href="mailto:mnindrazaka@gmail.com">Email me</a>
+					</Button>
 				</div>
-				<div></div>
 			</div>
-		</div>
+			<img
+				src="/profile.avif"
+				alt="Aka holding a laptop in front of the board game shelves at Gatherloop"
+				width={1057}
+				height={1488}
+				fetchPriority="high"
+				className="aspect-4/5 w-full rounded-lg object-cover object-[50%_15%]"
+			/>
+		</section>
 	);
 }

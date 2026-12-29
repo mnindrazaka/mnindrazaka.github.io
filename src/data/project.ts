@@ -1,5 +1,6 @@
-import type { PlatformTagProps } from "#/components/PlatformTag";
-import type { TechTagProps } from "#/components/TechTag";
+import type { Platform, Tech } from "./labels";
+
+export type ProjectColor = "orange" | "teal" | "lime" | "ink";
 
 export type Project = {
 	title: string;
@@ -19,17 +20,29 @@ export type Project = {
 		};
 	};
 	description: string;
-	imageUrl: string;
+	audience: string;
+	result: { value: string; label: string };
+	color: ProjectColor;
+	cover: { url: string; alt: string };
 	problem: string;
 	solution: string;
 	outcome: string;
-	techStacks: TechTagProps["variant"][];
-	platforms: PlatformTagProps["variant"][];
+	decision: {
+		title: string;
+		problem: string;
+		alternative: string;
+		choice: string;
+		cost: string;
+		source: { url: string; label: string };
+	};
+	techStacks: Tech[];
+	platforms: Platform[];
 	features: { title: string; description: string }[];
 	usageStatistics: {
 		label: string;
 		value: string;
 	}[];
+	screenshotSize: { width: number; height: number };
 	screenshots: {
 		url: string;
 		caption: string;
@@ -55,14 +68,34 @@ const projects: Project[] = [
 		},
 		year: 2024,
 		description:
-			"A point of sale system designed to help staff manage product, sales, and expenses in a coffee shop",
-		imageUrl: "/pos/hero.avif",
+			"A point of sale system that helps cafe staff manage products, sales, and expenses",
+		audience: "For cashiers and baristas",
+		result: { value: "20,000+", label: "transactions recorded" },
+		color: "orange",
+		cover: {
+			url: "/covers/pos.avif",
+			alt: "Product list in the point of sale system",
+		},
 		problem:
-			"Founded in 2023, Gatherloop Coffee Shop initially used Coda to manage customer transactions. As transaction records grew, the system became increasingly slow because it fetched all records at once and relied on client-side pagination",
+			"We first recorded customer transactions in Coda. As the records grew, it became slow, because it loaded every transaction at once.",
 		solution:
-			"Built a custom POS system to manage products and customer transactions, implementing server-side pagination and filtering to improve data retrieval and handling.",
+			"A custom system for products, transactions, and expenses. The server does the paging and filtering, so the app only loads what is on screen. Web and mobile share one codebase, so each feature is built once.",
 		outcome:
-			"Improved system responsiveness and navigation, making transaction lookup and customer record management faster and more efficient.",
+			"Finding a transaction is faster, and staff have recorded more than 20,000 of them so far. The table ordering, inventory, and play time systems are now built on top of it.",
+		decision: {
+			title: "A small print app instead of a rewrite",
+			problem:
+				"Baristas kept walking back to the cashier's tablet to check orders. They needed a printed slip, but a web app can't talk to a thermal printer directly.",
+			alternative:
+				"Refactor the whole system into a native app, just to reach the printer.",
+			choice:
+				"Build a small separate app in Kotlin that receives the order and prints it. The existing system only had to send a message.",
+			cost: "There is one more app to install and keep running next to the printer. That is much less work than a rewrite.",
+			source: {
+				url: "https://github.com/gatherloop/gatherloop-pos-printer",
+				label: "See the print app's code",
+			},
+		},
 		techStacks: ["react", "reactNative", "nextjs", "typescript", "golang"],
 		platforms: ["web", "mobile"],
 		features: [
@@ -116,18 +149,25 @@ const projects: Project[] = [
 			},
 		],
 		usageStatistics: [
-			{ label: "Transactions", value: "20000+" },
-			{ label: "Products", value: "200+" },
-			{ label: "Materials", value: "150+" },
-			{ label: "Expenses", value: "2500+" },
+			{ label: "transactions", value: "20,000+" },
+			{ label: "products", value: "200+" },
+			{ label: "materials", value: "150+" },
+			{ label: "expenses", value: "2,500+" },
 		],
+		screenshotSize: { width: 3360, height: 1920 },
 		screenshots: [
-			{ url: "/pos/dashboard.avif", caption: "Business dashboard" },
+			{
+				url: "/pos/dashboard.avif",
+				caption: "Business dashboard",
+			},
 			{
 				url: "/pos/transaction-create.avif",
-				caption: "Create new transaction",
+				caption: "Creating a transaction",
 			},
-			{ url: "/pos/transaction-list.avif", caption: "Show transaction list" },
+			{
+				url: "/pos/transaction-list.avif",
+				caption: "Finding a transaction with filters",
+			},
 			{
 				url: "/pos/variant-update.avif",
 				caption: "Product materials and cost",
@@ -152,15 +192,34 @@ const projects: Project[] = [
 		},
 		year: 2025,
 		description:
-			"A RFID-based ticketing system that track board game play time and calculates customer charges based on play duration",
-		imageUrl:
-			"https://images.unsplash.com/photo-1763875018525-1d39fe1a4354?q=80&w=2370&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+			"An RFID ticketing system that tracks how long customers play and calculates what they pay",
+		audience: "For game masters",
+		result: { value: "65,000+", label: "player-hours tracked" },
+		color: "teal",
+		cover: {
+			url: "/covers/bg-time-tracker.avif",
+			alt: "Checkout screen with the total for two play sessions",
+		},
 		problem:
-			"Game masters manually recorded customers’ play start times and calculated the total playing duration and hourly charges at checkout. This repetitive process slowed down checkout and increased operational workload.",
+			"Game masters wrote down when each customer started playing, then worked out the hours and the price at checkout. It was repetitive and slowed down checkout.",
 		solution:
-			"Developed an RFID-based play time tracking system that records customers’ check-in times when they scan their tickets and automatically calculates the total play time and charges when they check out.",
+			"Each customer gets an RFID ticket. Staff scan it when they start and again when they finish, and the system calculates the time and the price.",
 		outcome:
-			"Streamlined the checkout process by eliminating manual time tracking and price calculations, allowing game masters to serve customers more efficiently.",
+			"Game masters no longer track time or calculate prices by hand. The system has tracked more than 65,000 player-hours, counting each player separately.",
+		decision: {
+			title: "One price list for every kind of ticket",
+			problem:
+				"The cafe charges by the hour or for the whole day, with different prices on weekdays and weekends. The old code only knew one price per ticket and had a fixed six-hour limit.",
+			alternative:
+				"A separate pricing system, with different rules for hourly and all-day tickets.",
+			choice:
+				"Give each ticket type a simple list: up to this many minutes, pay this much. An all-day ticket is the same list with one line. Prices are saved at check-in, so a later change never affects someone who is already playing.",
+			cost: "Staff still choose the weekday or weekend ticket themselves. The system doesn't detect the day.",
+			source: {
+				url: "https://github.com/gatherloop/gatherloop-monorepo/blob/main/docs/trd-board-game-rental-pricing.md",
+				label: "Read the decision document",
+			},
+		},
 		techStacks: ["react", "reactNative", "nextjs", "typescript", "golang"],
 		platforms: ["web", "mobile"],
 		features: [
@@ -180,22 +239,23 @@ const projects: Project[] = [
 			},
 		],
 		usageStatistics: [
-			{ label: "Total Play Time Hours", value: "65000+" },
-			{ label: "Board Game Transaction", value: "2500+" },
+			{ label: "player-hours, counting each player", value: "65,000+" },
+			{ label: "board game transactions", value: "2,500+" },
 		],
+		screenshotSize: { width: 3360, height: 1920 },
 		screenshots: [
-			{ url: "/boardgame/ticket-list.avif", caption: "Manage ticket label" },
+			{ url: "/boardgame/ticket-list.avif", caption: "Ticket labels" },
 			{
 				url: "/boardgame/ticket-pricing.avif",
-				caption: "Set ticket pricing based on duration",
+				caption: "Ticket prices by duration",
 			},
 			{
 				url: "/boardgame/rental-list.avif",
-				caption: "Manage playing session",
+				caption: "Play sessions, with names hidden",
 			},
 			{
 				url: "/boardgame/checkout.avif",
-				caption: "Checkout ticket after playing",
+				caption: "Checkout after playing",
 			},
 		],
 	},
@@ -217,14 +277,34 @@ const projects: Project[] = [
 		},
 		year: 2026,
 		description:
-			"A system to manage and track stock of raw material so coffee shop staff can know when and what to purchase",
-		imageUrl: "/inventory/hero.avif",
+			"A stock tracking system that tells cafe staff what to buy, and when",
+		audience: "For cafe staff",
+		result: { value: "50+", label: "stock checks turned into purchase lists" },
+		color: "lime",
+		cover: {
+			url: "/covers/inventory.avif",
+			alt: "Purchase list with the quantity to buy for each material",
+		},
 		problem:
-			"Weekly inventory checks required staff to manually inspect stock levels and determine how much of each raw material to purchase. Reviewing items one by one made the process time-consuming and inefficient.",
+			"Staff checked every material by hand and worked out how much of each one to buy. Going through the items one by one took a lot of time.",
 		solution:
-			"Developed an inventory management feature within the POS system to support weekly stock checks and automatically calculate the required purchase quantities for each raw material based on current stock levels.",
+			"A stock check inside the point of sale system. Staff enter what is left, and the system works out what to buy and how much.",
 		outcome:
-			"Streamlined weekly inventory checks and reduced the time and manual effort required to prepare purchase lists.",
+			"The purchase list now comes straight from the stock check, grouped by supplier. Staff have done more than 50 stock checks with it.",
+		decision: {
+			title: "A simple rule instead of a forecast",
+			problem:
+				"The system knew the price of each material, but not how much was left or when to buy more.",
+			alternative:
+				"Subtract ingredients automatically after every sale, and forecast what the cafe will need.",
+			choice:
+				"Give each material a minimum and a normal amount. Staff count whole packages, and the system lists everything at or below the minimum, with how much to buy.",
+			cost: "The numbers are only correct after a count, so someone still has to check the shelves.",
+			source: {
+				url: "https://github.com/gatherloop/gatherloop-monorepo/blob/main/docs/prd-inventory-management.md",
+				label: "Read the decision document",
+			},
+		},
 		techStacks: ["react", "reactNative", "nextjs", "typescript", "golang"],
 		platforms: ["web", "mobile"],
 		features: [
@@ -245,23 +325,24 @@ const projects: Project[] = [
 			},
 		],
 		usageStatistics: [
-			{ label: "Suppliers", value: "20" },
-			{ label: "Stock Check Performed", value: "50+" },
-			{ label: "Purchase List Created", value: "50+" },
+			{ label: "suppliers", value: "20" },
+			{ label: "stock checks", value: "50+" },
+			{ label: "purchase lists", value: "50+" },
 		],
+		screenshotSize: { width: 3360, height: 1920 },
 		screenshots: [
 			{
 				url: "/inventory/stock-check.avif",
-				caption: "Perform raw material stock check",
+				caption: "Checking stock",
 			},
 			{
 				url: "/inventory/purchase-list.avif",
-				caption: "Generate purchase list based on stock check",
+				caption: "Purchase list from a stock check",
 			},
-			{ url: "/inventory/material-list.avif", caption: "Manage raw materials" },
+			{ url: "/inventory/material-list.avif", caption: "Materials" },
 			{
 				url: "/inventory/supplier-list.avif",
-				caption: "Manage suppliers",
+				caption: "Suppliers, with phone numbers hidden",
 			},
 		],
 	},
@@ -273,15 +354,36 @@ const projects: Project[] = [
 		liveUrl: "https://gatherloop-order-preview.vercel.app/t/W1A19QVFE3",
 		year: 2026,
 		description:
-			"A web based application that allow customer to order menu without leaving their table. Fully integrated with the POS system. Increase sales for the coffee shop",
-		imageUrl:
-			"https://images.unsplash.com/photo-1709719263375-a8642532161d?q=80&w=2216&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+			"A web app that lets customers order from their table. Orders go straight into the POS system",
+		audience: "For customers",
+		result: {
+			value: "892",
+			label: "orders placed from the table by 382 customers",
+		},
+		color: "ink",
+		cover: {
+			url: "/covers/table-ordering.avif",
+			alt: "Coffee menu that customers see on their phone",
+		},
 		problem:
-			"Gatherloop's bar is located on the first floor, while seating is available on the second floor. Customers upstairs had to go downstairs to place orders, creating friction that could discourage them from ordering additional items.",
+			"The bar is on the first floor, but there are seats on the second. Customers upstairs had to walk down to order, so they had a reason not to order again.",
 		solution:
-			"Developed a QR code-based table ordering system that allows customers to browse the menu and place orders directly from their tables. Customers receive notifications on their phones when their orders are ready for pickup at the cashier.",
+			"Customers scan the QR code on their table, choose from the menu, and pay by QRIS or cash. They get a WhatsApp message when the order is ready to pick up.",
 		outcome:
-			"Improved ordering convenience by reducing the effort required to place orders, creating a smoother customer experience and opportunities for additional sales.",
+			"So far, 382 customers have placed 892 orders from their tables. Each order goes straight into the point of sale system, so staff don't have to type it again.",
+		decision: {
+			title: "No app and no account",
+			problem:
+				"People won't install an app or sign up just to order a coffee. But the system still has to know which order belongs to whom.",
+			alternative: "Customer accounts with a login, or a mobile app.",
+			choice:
+				"A web page that opens from the QR code on the table. The browser gets a random ID, which remembers the cart and past orders.",
+			cost: "Customers who switch browsers or clear their data can no longer see their past orders.",
+			source: {
+				url: "https://github.com/gatherloop/gatherloop-monorepo/blob/main/docs/prd-table-ordering.md",
+				label: "Read the decision document",
+			},
+		},
 		techStacks: ["react", "reactNative", "nextjs", "typescript", "golang"],
 		platforms: ["web"],
 		features: [
@@ -314,21 +416,22 @@ const projects: Project[] = [
 			},
 		],
 		usageStatistics: [
-			{ label: "Transaction Ordered From Table", value: "892" },
-			{ label: "Unique Customer Ordered", value: "382" },
-			{ label: "Push Notification Sent to Barista", value: "1500+" },
-			{ label: "Whatsapp Notification Sent to Customer", value: "786" },
+			{ label: "orders from the table", value: "892" },
+			{ label: "customers", value: "382" },
+			{ label: "notifications sent to baristas", value: "1,500+" },
+			{ label: "WhatsApp messages sent to customers", value: "786" },
 		],
+		screenshotSize: { width: 774, height: 1446 },
 		screenshots: [
-			{ url: "/table-order/menu.avif", caption: "Show available menu" },
-			{ url: "/table-order/cart.avif", caption: "Show cart" },
+			{ url: "/table-order/menu.avif", caption: "Menu" },
+			{ url: "/table-order/cart.avif", caption: "Cart" },
 			{
 				url: "/table-order/confirmation.avif",
-				caption: "Payment confirmation",
+				caption: "Order details and payment method",
 			},
 			{
 				url: "/table-order/payment.avif",
-				caption: "Scan QR payment",
+				caption: "QRIS payment",
 			},
 		],
 	},
@@ -336,12 +439,10 @@ const projects: Project[] = [
 
 export const getProjects = () => Promise.resolve(projects);
 
-export const getProjectBySlug = (slug: string): Promise<Project> =>
-	new Promise((resolve, reject) => {
-		const project = projects.find((project) => project.slug === slug);
-		if (project) {
-			resolve(project);
-		} else {
-			reject("Project not found");
-		}
-	});
+export const getProjectBySlug = (slug: string) =>
+	Promise.resolve(projects.find((project) => project.slug === slug));
+
+export const getNextProject = (slug: string): Promise<Project> => {
+	const index = projects.findIndex((project) => project.slug === slug);
+	return Promise.resolve(projects[(index + 1) % projects.length]);
+};

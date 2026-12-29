@@ -1,122 +1,97 @@
-import { NotebookPen } from "lucide-react";
-import { motion, type Variants } from "motion/react";
-import { SectionDescription } from "#/components/SectionDescription";
-import { SectionTag } from "#/components/SectionTag";
-import { SectionTitle } from "#/components/SectionTitle";
 import type { Note } from "#/data/note";
 
-const staggerContainer: Variants = {
-	hidden: {},
-	visible: {
-		transition: {
-			staggerChildren: 0.08,
-		},
-	},
-};
+// Essays about running the business, in the order they should appear
+const FEATURED_LINKS = [
+	"https://mnindrazaka.substack.com/p/building-a-business-changed-how-i",
+	"https://mnindrazaka.substack.com/p/i-thought-i-was-selling-board-games",
+	"https://mnindrazaka.substack.com/p/every-pricing-model-changes-customer",
+];
+const MAX_OTHER_NOTES = 5;
 
-const fadeUp: Variants = {
-	hidden: {
-		opacity: 0,
-		y: 12,
-	},
-	visible: {
-		opacity: 1,
-		y: 0,
-		transition: {
-			duration: 0.5,
-			ease: [0.22, 1, 0.36, 1],
-		},
-	},
-};
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+	day: "numeric",
+	month: "short",
+	year: "numeric",
+	timeZone: "Asia/Jakarta",
+});
 
 export type NoteSectionProps = {
 	notes: Note[];
 };
 
 export function NoteSection({ notes }: NoteSectionProps) {
-	const dateFormatter = new Intl.DateTimeFormat("en-GB", {
-		day: "2-digit",
-		month: "2-digit",
-		year: "numeric",
-		hour: "2-digit",
-		minute: "2-digit",
-		hourCycle: "h23",
-	});
+	const featured = FEATURED_LINKS.flatMap(
+		(link) => notes.find((note) => note.link === link) ?? [],
+	);
+	const others = notes
+		.filter((note) => !FEATURED_LINKS.includes(note.link))
+		.slice(0, MAX_OTHER_NOTES);
+
 	return (
-		<div className="flex justify-center mt-20 p-6">
-			<div className="flex flex-col sm:flex-row gap-12 container">
-				<div className="flex flex-col gap-10">
-					<div className="flex flex-col justify-center items-start gap-3">
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: "easeOut" }}
-							viewport={{ once: true }}
-							className="mb-3"
-						>
-							<SectionTag title="Notes" Icon={NotebookPen} />
-						</motion.div>
+		<section id="writing" className="page-width py-20 md:py-28">
+			<h2 className="font-display text-4xl font-extrabold tracking-tight text-balance md:text-5xl">
+				What the cafe taught me
+			</h2>
+			<p className="mt-4 max-w-[38rem] text-xl leading-relaxed text-pretty">
+				I write about customers, pricing, and building software for my own
+				business.
+			</p>
 
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: "easeOut" }}
-							viewport={{ once: true }}
-						>
-							<SectionTitle>Learning Notes</SectionTitle>
-						</motion.div>
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: "easeOut" }}
-							className="max-w-xl"
-							viewport={{ once: true }}
-						>
-							<SectionDescription>
-								Short notes on things I learn, problems I solve, and lessons
-								worth remembering along the way
-							</SectionDescription>
-						</motion.div>
-					</div>
+			<ul className="mt-10 grid gap-10 md:mt-12 md:grid-cols-3 md:gap-8">
+				{featured.map((note) => (
+					<li key={note.guid}>
+						<a href={note.link} className="group block">
+							<img
+								src={note.imageUrl}
+								alt=""
+								width={900}
+								height={600}
+								loading="lazy"
+								className="aspect-3/2 w-full rounded-md object-cover"
+							/>
+							<h3 className="mt-4 font-display text-2xl leading-tight font-extrabold text-balance decoration-2 underline-offset-4 group-hover:underline">
+								{note.title}
+							</h3>
+							<p className="mt-2 text-lg leading-relaxed text-pretty">
+								{note.description}
+							</p>
+						</a>
+					</li>
+				))}
+			</ul>
 
-					<motion.div
-						key="loaded"
-						className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10"
-						variants={staggerContainer}
-						initial="hidden"
-						whileInView="visible"
-						viewport={{ once: true, amount: 0.15 }}
-					>
-						{notes.map((note) => (
-							<motion.a
-								key={note.guid}
-								href={note.link}
-								variants={fadeUp}
-								whileHover={{ y: -3 }}
-								whileTap={{ scale: 0.99 }}
-								transition={{ duration: 0.2 }}
-								className="flex flex-col justify-between"
-								viewport={{ once: true }}
+			<h3 className="mt-16 font-display text-3xl font-extrabold">
+				Technical notes
+			</h3>
+			<ul className="mt-4 divide-y border-y">
+				{others.map((note) => (
+					<li key={note.guid}>
+						<a
+							href={note.link}
+							className="group block py-4 text-lg sm:flex sm:items-baseline sm:justify-between sm:gap-8"
+						>
+							<div>
+								<h4 className="font-bold decoration-2 underline-offset-4 group-hover:underline">
+									{note.title}
+								</h4>
+								<p className="text-pretty">{note.description}</p>
+							</div>
+							<time
+								dateTime={note.pubDate}
+								className="shrink-0 text-base text-muted-foreground"
 							>
-								<div className="flex flex-col gap-2">
-									<img
-										src={note.enclosure.link}
-										alt=""
-										className="rounded-lg mb-5 w-full aspect-video object-cover"
-									/>
-									<h1 className="text-2xl font-bold">{note.title}</h1>
-									<p className="text-neutral-300 text-lg">{note.description}</p>
-									<p className="text-md mt-3 text-neutral-400">
-										{dateFormatter
-											.format(new Date(note.pubDate))
-											.replace(",", "")}
-									</p>
-								</div>
-							</motion.a>
-						))}
-					</motion.div>
-				</div>
-			</div>
-		</div>
+								{dateFormatter.format(new Date(note.pubDate))}
+							</time>
+						</a>
+					</li>
+				))}
+			</ul>
+			<a
+				href="https://mnindrazaka.substack.com"
+				className="mt-4 inline-flex min-h-11 items-center text-lg underline decoration-2 underline-offset-4 hover:decoration-4"
+			>
+				Read everything on Substack
+			</a>
+		</section>
 	);
 }

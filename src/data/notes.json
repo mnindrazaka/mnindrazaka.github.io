@@ -1,0 +1,50 @@
+[
+	{
+		"guid": "https://mnindrazaka.substack.com/p/critical-rendering-path",
+		"title": "Critical Rendering Path",
+		"description": "Understanding how browser render HTML, CSS, and Javascript into the screen",
+		"link": "https://mnindrazaka.substack.com/p/critical-rendering-path",
+		"pubDate": "2026-11-29T04:18:57.000Z",
+		"imageUrl": "https://substackcdn.com/image/fetch/$s_!Uupy!,w_900,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6f183204-df9e-4fa7-82b4-486b5be89746_1672x941.png"
+	},
+	{
+		"guid": "https://mnindrazaka.substack.com/p/css-cross-page-view-transition",
+		"title": "CSS Cross Page View Transition",
+		"description": "How to animate view transitions when navigating between two HTML documents",
+		"link": "https://mnindrazaka.substack.com/p/css-cross-page-view-transition",
+		"pubDate": "2026-11-16T00:43:11.000Z",
+		"imageUrl": "https://substackcdn.com/image/fetch/$s_!ucBU!,w_900,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4e050dc6-7988-484d-b382-6dd88f297546_1672x941.png"
+	},
+	{
+		"guid": "https://mnindrazaka.substack.com/p/css-scroll-driven-animation",
+		"title": "CSS Scroll Driven Animation",
+		"description": "How to create a pure CSS animation that will triggered when the user scroll the page",
+		"link": "https://mnindrazaka.substack.com/p/css-scroll-driven-animation",
+		"pubDate": "2026-11-13T23:59:53.000Z",
+		"imageUrl": "https://substackcdn.com/image/fetch/$s_!9r1x!,w_900,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faee59429-dab8-4cf6-a874-47503dca9d14_1672x941.png"
+	},
+	{
+		"guid": "https://mnindrazaka.substack.com/p/building-a-business-changed-how-i",
+		"title": "Building a Business Changed How I Think About Software Engineering",
+		"description": "What running a coffee shop taught me about pragmatism, ownership, and solving problems that actually matter",
+		"link": "https://mnindrazaka.substack.com/p/building-a-business-changed-how-i",
+		"pubDate": "2026-08-12T06:11:19.000Z",
+		"imageUrl": "https://substackcdn.com/image/fetch/$s_!Gw1M!,w_900,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F440c3f1a-0904-4051-a86c-de0d7ca66444_3855x2659.jpeg"
+	},
+	{
+		"guid": "https://mnindrazaka.substack.com/p/i-thought-i-was-selling-board-games",
+		"title": "I Thought I Was Selling Board Games. I Was Actually Selling Something Else.",
+		"description": "How I misunderstood my customers, nearly gave up on my business, and discovered what people were actually paying for",
+		"link": "https://mnindrazaka.substack.com/p/i-thought-i-was-selling-board-games",
+		"pubDate": "2026-07-21T04:54:10.000Z",
+		"imageUrl": "https://substackcdn.com/image/fetch/$s_!sQL8!,w_900,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb4ee78de-15f2-4f9d-af0a-762b22a90ab4_1200x884.jpeg"
+	},
+	{
+		"guid": "https://mnindrazaka.substack.com/p/every-pricing-model-changes-customer",
+		"title": "Every Pricing Model Changes Customer Behavior",
+		"description": "The story of how I accidentally discovered that pricing shapes behavior more than revenue",
+		"link": "https://mnindrazaka.substack.com/p/every-pricing-model-changes-customer",
+		"pubDate": "2020-02-05T15:07:00.000Z",
+		"imageUrl": "https://substackcdn.com/image/fetch/$s_!lYSo!,w_900,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F61c6c22b-b63e-4e4c-a7fd-59cc2e3cf21e_1280x702.jpeg"
+	}
+]

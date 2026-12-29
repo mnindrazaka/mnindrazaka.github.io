@@ -1,9 +1,10 @@
-import type { TechTagProps } from "#/components/TechTag";
+import type { Tech } from "./labels";
 
 export type Experience = {
 	id: number;
 	start: number;
 	end?: number;
+	isCurrent?: boolean;
 	role: string;
 	company: {
 		name: string;
@@ -11,22 +12,22 @@ export type Experience = {
 		logoUrl: string;
 	};
 	description: string;
-	techStacks: TechTagProps["variant"][];
+	techStacks: Tech[];
 };
 
 const experiences: Experience[] = [
 	{
 		id: 1,
-		start: 2024,
-		end: 2026,
-		role: "Fullstack Engineer",
+		start: 2023,
+		isCurrent: true,
+		role: "Founder and Product Engineer",
 		company: {
 			name: "Gatherloop",
 			websiteUrl: "https://gatherloop.github.io/",
 			logoUrl: "/experiences/logo-gatherloop.avif",
 		},
 		description:
-			"Built several software solution for board game cafe operational like POS, table ordering, inventory system, and play time tracker",
+			"I own this board game cafe and build the software it runs on: point of sale, table ordering, inventory, and play time tracking. I decide what to build, ship it, and see for myself whether it helps.",
 		techStacks: ["nextjs", "react", "typescript", "golang", "storybook"],
 	},
 	{
@@ -40,11 +41,11 @@ const experiences: Experience[] = [
 			logoUrl: "/experiences/logo-adplist.avif",
 		},
 		description:
-			"Developed ADPList mentoring platform across frontend and backend. Migrated backend services from Django on EC2 to Node.js serverless functions.",
+			"Built features for the mentoring platform across frontend and backend. Moved backend services from Django on EC2 to serverless functions in Node.js.",
 		techStacks: ["nextjs", "react", "typescript", "nodejs", "aws", "storybook"],
 	},
 	{
-		id: 2,
+		id: 3,
 		start: 2023,
 		end: 2024,
 		role: "Lead Frontend Engineer",
@@ -54,11 +55,11 @@ const experiences: Experience[] = [
 			logoUrl: "/experiences/logo-karirlab.avif",
 		},
 		description:
-			"Led a frontend team building recruitment products, including resume builder, job application tracking, candidate filtering, and payment subscriptions. Contributed to technical planning, architecture decisions, and cross-team delivery",
+			"Led the frontend team building recruitment products: a resume builder, application tracking, candidate filtering, and paid subscriptions. Contributed to technical planning, architecture decisions, and delivery across teams.",
 		techStacks: ["nextjs", "react", "typescript", "nodejs"],
 	},
 	{
-		id: 3,
+		id: 4,
 		start: 2021,
 		end: 2023,
 		role: "Frontend Engineer",
@@ -68,11 +69,11 @@ const experiences: Experience[] = [
 			logoUrl: "/experiences/logo-ruangguru.avif",
 		},
 		description:
-			"Developed Skill Academy, an online course platform, optimizing web performance and SEO. Built a cross-platform design system enabling code sharing between web and mobile applications",
+			"Worked on Skill Academy, an online course platform, improving its web performance and SEO. Built a design system that let the web and mobile apps share code.",
 		techStacks: ["nextjs", "react", "typescript", "nodejs", "reasonMl"],
 	},
 	{
-		id: 4,
+		id: 5,
 		start: 2020,
 		role: "Frontend Engineer",
 		company: {
@@ -81,20 +82,20 @@ const experiences: Experience[] = [
 			logoUrl: "/experiences/logo-feedloop.avif",
 		},
 		description:
-			"Built Kanvas, a no-code platform for creating microsites. Developed a drag-and-drop visual editor using HTML Canvas, enabling users to create campaigns without engineering assistance",
+			"Built Kanvas, a no-code platform for making microsites. Its drag-and-drop editor, made with HTML Canvas, let people create campaigns without help from an engineer.",
 		techStacks: ["react", "typescript", "nodejs"],
 	},
 	{
-		id: 5,
+		id: 6,
 		start: 2019,
-		role: "Intern Frontend Engineer",
+		role: "Frontend Engineer Intern",
 		company: {
 			name: "Kata.ai",
 			websiteUrl: "https://kata.ai",
 			logoUrl: "/experiences/logo-kata.avif",
 		},
 		description:
-			"Contributed to the development of Kata.ai Natural Language Studio, a robust and scalable platform for creating and managing natural language processing workflows",
+			"Helped build Natural Language Studio, a platform for creating and managing natural language processing workflows.",
 		techStacks: ["react", "typescript", "nodejs"],
 	},
 ];

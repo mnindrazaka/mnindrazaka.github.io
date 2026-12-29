@@ -1,11 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { GalleryVerticalEnd } from "lucide-react";
-import { motion } from "motion/react";
-import { SectionDescription } from "#/components/SectionDescription";
-import { SectionTag } from "#/components/SectionTag";
-import { SectionTitle } from "#/components/SectionTitle";
-import { Button } from "#/components/ui/button";
 import type { Project } from "#/data/project";
+import { projectColors } from "#/lib/projectColors";
 
 export type ProjectSectionProps = {
 	projects: Project[];
@@ -13,105 +8,59 @@ export type ProjectSectionProps = {
 
 export function ProjectSection({ projects }: ProjectSectionProps) {
 	return (
-		<div className="flex justify-center mt-10 p-6" id="project">
-			<div className="container">
-				<div className="flex flex-col gap-20">
-					<div className="flex flex-col justify-center items-center gap-3">
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: "easeOut" }}
-							viewport={{ once: true }}
-							className="mb-3"
-						>
-							<SectionTag title="Projects" Icon={GalleryVerticalEnd} />
-						</motion.div>
+		<section id="work" className="page-width scroll-mt-6 pb-20 md:pb-28">
+			<h2 className="font-display text-4xl font-extrabold tracking-tight text-balance md:text-5xl">
+				The software behind the cafe
+			</h2>
+			<p className="mt-4 max-w-[38rem] text-xl leading-relaxed text-pretty">
+				Gatherloop is the board game cafe I opened in 2023. I built these four
+				systems to solve problems we had while running it. Pick a box to see the
+				problem, what I built, and what happened.
+			</p>
 
-						<motion.div
-							className="text-center"
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: "easeOut" }}
-							viewport={{ once: true }}
-						>
-							<SectionTitle>Selected Works</SectionTitle>
-						</motion.div>
-						<motion.p
-							className="max-w-md text-center"
-							initial={{ opacity: 0, y: 20 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: "easeOut" }}
-							viewport={{ once: true }}
-						>
-							<SectionDescription>
-								Showcasing my approach to build digital product for solving
-								business problem
-							</SectionDescription>
-						</motion.p>
+			<ul className="mt-10 grid gap-3 rounded-md border border-border bg-background p-3 md:mt-12 md:grid-cols-2 md:gap-5 md:p-5">
+				{projects.map((project) => (
+					<li
+						key={project.slug}
+						className="cubby flex items-end justify-center px-4 pt-8 sm:px-10 sm:pt-12"
+					>
+						<ProjectBox project={project} />
+					</li>
+				))}
+			</ul>
+		</section>
+	);
+}
+
+function ProjectBox({ project }: { project: Project }) {
+	return (
+		<Link
+			to="/projects/$slug"
+			params={{ slug: project.slug }}
+			className={`${projectColors[project.color]} box-shadow-rest flex h-full w-full max-w-md rounded-t-sm transition-transform duration-200 ease-out motion-safe:hover:-translate-y-4 motion-safe:focus-visible:-translate-y-4`}
+		>
+			{/* The side of the box */}
+			<div className="w-3 shrink-0 bg-black/20 sm:w-4" />
+			<div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
+				<h3 className="font-display text-3xl leading-tight font-extrabold text-balance">
+					{project.title}
+				</h3>
+				<div className="mt-1 text-lg">{project.audience}</div>
+				<img
+					src={project.cover.url}
+					alt={project.cover.alt}
+					width={1000}
+					height={750}
+					loading="lazy"
+					className="mt-5 mb-5 w-full rounded-sm"
+				/>
+				<div className="mt-auto lg:flex lg:items-baseline lg:gap-3">
+					<div className="font-display text-3xl font-extrabold">
+						{project.result.value}
 					</div>
-
-					{projects.map((project, index) => (
-						<div
-							key={project.slug}
-							className={`flex flex-col ${index % 2 === 0 ? "md:flex-row-reverse" : "md:flex-row"} gap-10 items-center`}
-						>
-							<div className="flex-2">
-								<motion.img
-									initial={{ scale: 0.9, y: 12 }}
-									whileInView={{ scale: 1, y: 0 }}
-									transition={{ duration: 0.4, ease: "easeOut" }}
-									className="w-full aspect-3/2 object-cover rounded-lg"
-									src={project.imageUrl}
-									alt=""
-									viewport={{ once: true }}
-								/>
-							</div>
-
-							<div className="flex-1 flex flex-col gap-3">
-								<motion.p
-									initial={{ opacity: 0, y: 20 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									transition={{ duration: 0.4, ease: "easeOut" }}
-									viewport={{ once: true }}
-									className="text-xl md:text-2xl text-yellow-500"
-								>
-									{project.year}
-								</motion.p>
-								<motion.h1
-									className="text-3xl md:text-5xl font-bold"
-									initial={{ opacity: 0, y: 20 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									transition={{ duration: 0.4, ease: "easeOut" }}
-									viewport={{ once: true }}
-								>
-									{project.title}
-								</motion.h1>
-								<motion.p
-									className="max-w-md text-lg md:text-2xl text-neutral-300"
-									initial={{ opacity: 0, y: 20 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									transition={{ duration: 0.4, ease: "easeOut" }}
-									viewport={{ once: true }}
-								>
-									{project.description}
-								</motion.p>
-								<motion.div
-									initial={{ opacity: 0, y: 20 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									transition={{ duration: 0.4, ease: "easeOut" }}
-									viewport={{ once: true }}
-								>
-									<Link to="/projects/$slug" params={{ slug: project.slug }}>
-										<Button className="self-start mt-5" size="xl">
-											View Project
-										</Button>
-									</Link>
-								</motion.div>
-							</div>
-						</div>
-					))}
+					<div className="text-lg leading-snug">{project.result.label}</div>
 				</div>
 			</div>
-		</div>
+		</Link>
 	);
 }

@@ -1,60 +1,36 @@
-import { User } from "lucide-react";
-import { motion } from "motion/react";
-import { SectionDescription } from "#/components/SectionDescription";
-import { SectionTag } from "#/components/SectionTag";
-import { SectionTitle } from "#/components/SectionTitle";
-
 export function AboutSection() {
 	return (
-		<div className="flex justify-center bg-neutral-900 p-6 mt-20">
-			<div className="flex flex-col sm:flex-row gap-12 container">
-				<div className="flex-1 border border-gray-800 rounded-lg">
-					<motion.img
-						className="w-full rounded-lg"
-						src="/profile.avif"
-						alt=""
-						initial={{ scale: 0.9, y: 12 }}
-						whileInView={{ scale: 1, y: 0 }}
-						transition={{ duration: 0.4, ease: "easeOut" }}
-						viewport={{ once: true }}
-					/>
-				</div>
-				<div className="flex-2 flex flex-col justify-center items-start gap-3">
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.4, ease: "easeOut" }}
-						viewport={{ once: true }}
-						className="mb-3"
-					>
-						<SectionTag title="About Me" Icon={User} />
-					</motion.div>
-
-					<motion.h1
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.4, ease: "easeOut" }}
-						viewport={{ once: true }}
-					>
-						<SectionTitle>Brief About Myself</SectionTitle>
-					</motion.h1>
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.4, ease: "easeOut" }}
-						className="max-w-xl"
-						viewport={{ once: true }}
-					>
-						<SectionDescription>
-							I've 5 years of experience in several startup company as Frontend
-							Engineer. I enjoy building product that deliver intuitive user
-							experiences, high performance, and reliability. Outside of
-							engineering, I'm building a board game cafe and developing digital
-							products to support its operations.
-						</SectionDescription>
-					</motion.div>
+		<section id="about" className="bg-shelf">
+			<div className="page-width grid items-center gap-10 py-20 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-16 md:py-28 lg:gap-24">
+				<img
+					src="/hero.avif"
+					alt="Aka working on a laptop at a cafe table, with a cup of coffee"
+					width={1041}
+					height={1511}
+					loading="lazy"
+					className="aspect-4/5 w-full max-w-sm rounded-lg object-cover object-[50%_75%]"
+				/>
+				<div className="max-w-[38rem] text-xl leading-relaxed text-pretty">
+					<h2 className="font-display text-4xl font-extrabold tracking-tight md:text-5xl">
+						About me
+					</h2>
+					<p className="mt-5">
+						My full name is M. Nindra Zaka, but call me Aka. I love building
+						real software that solves a real business problem. I'm curious about
+						the code, and just as curious about the people who use it and how
+						the business works.
+					</p>
+					<p className="mt-4">
+						I used to be a perfectionist who wanted to apply every best practice
+						I knew. Running a cafe changed that. I still care about quality, but
+						first I ask what the business needs, now and in the long term.
+					</p>
+					<p className="mt-4">
+						My background is frontend, and today I build the whole product: web
+						and mobile apps in React, and APIs in Go and Node.js.
+					</p>
 				</div>
 			</div>
-		</div>
+		</section>
 	);
 }
